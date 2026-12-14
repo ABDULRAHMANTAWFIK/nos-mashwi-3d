@@ -1,0 +1,7 @@
+/* Nos Mashwi 3D edition type system — self-hosted WOFF2, SIL OFL 1.1 (see *-OFL.txt).
+   Sources: github.com/google/fonts (ofl/lalezar, ofl/almarai), subset locally
+   (Arabic + digits + basic Latin + punctuation) from the full TTFs.
+   Display/headings/intro/big buttons: Lalezar · Text/menu/buttons: Almarai. */
+@font-face{font-family:'Lalezar';font-style:normal;font-weight:400 900;font-display:swap;src:url('lalezar-400.woff2') format('woff2')}
+@font-face{font-family:'Almarai';font-style:normal;font-weight:400 700;font-display:swap;src:url('almarai-700.woff2') format('woff2')}
+@font-face{font-family:'Almarai';font-style:normal;font-weight:800 900;font-display:swap;src:url('almarai-800.woff2') format('woff2')}

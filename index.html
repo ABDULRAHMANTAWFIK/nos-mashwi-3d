@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>نص مشوي | نصك الحلو مشوي — مشويات الفشن (نسخة 3D تجريبية)</title>
+<meta name="description" content="نسخة 3D تجريبية مستقلة من موقع مطعم نص مشوي (1/2 مشوي) للمشويات في مركز الفشن، شارع البحر الأعظم بجوار شركة الغاز القديمة، أمام مطعم كبدة ومخ وكافيه بودا. ساندوتشات ومشويات بالكيلو ووجبات وبوكسات. للطلب: 01112030721 — 01042436767">
+<meta name="theme-color" content="#1c1712">
+<meta property="og:type" content="restaurant">
+<meta property="og:title" content="نص مشوي | نصك الحلو مشوي — نسخة 3D تجريبية">
+<meta property="og:description" content="مشويات على الفحم في قلب الفشن — ساندوتشات، مشويات بالكيلو، وجبات وبوكسات. شارع البحر الأعظم بجوار شركة الغاز القديمة.">
+<meta property="og:url" content="https://abdulrahmantawfik.github.io/nos-mashwi-3d/">
+<meta property="og:image" content="https://abdulrahmantawfik.github.io/nos-mashwi-3d/assets/og-image.jpg">
+<meta property="og:locale" content="ar_EG">
+<link rel="canonical" href="https://abdulrahmantawfik.github.io/nos-mashwi-3d/">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/lalezar-400.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/almarai-700.woff2" crossorigin>
+<link rel="stylesheet" href="assets/fonts/fonts.css?v=3d2">
+<link rel="preload" as="image" href="assets/intro/poster-portrait.webp" media="(max-width:768px)" fetchpriority="high">
+<link rel="preload" as="image" href="assets/intro/poster-landscape.webp" media="(min-width:769px)" fetchpriority="high">
+<link rel="stylesheet" href="styles.css?v=3d2">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Restaurant","name":"نص مشوي","slogan":"نصك الحلو مشوي","servesCuisine":"مشويات","telephone":["+201112030721","+201042436767"],"address":{"@type":"PostalAddress","streetAddress":"شارع البحر الأعظم، بجوار شركة الغاز القديمة، أمام مطعم كبدة ومخ وكافيه بودا","addressLocality":"مركز الفشن","addressCountry":"EG"},"sameAs":["https://www.facebook.com/profile.php?id=61596507242344"]}
+</script>
+</head>
+<body>
+<!-- ===== 3D intro: Blender-rendered video (assets/intro/), poster fallback,
+     skippable by tap/click/Esc, once per session ===== -->
+<div class="intro" id="intro" role="dialog" aria-modal="false" aria-label="دخلة نص مشوي ثلاثية الأبعاد — اضغط للتخطي">
+  <picture>
+    <source media="(max-width:768px)" srcset="assets/intro/poster-portrait.webp">
+    <img class="intro-poster" src="assets/intro/poster-landscape.webp" alt="" fetchpriority="high"
+      onerror="this.onerror=null;this.closest('picture').querySelectorAll('source').forEach(function(x){x.remove()});this.src='assets/photos/hero-1200.webp'">
+  </picture>
+  <video class="intro-video" id="introVideo" muted playsinline autoplay preload="auto"
+    aria-hidden="true" tabindex="-1"></video>
+  <button class="intro-skip" id="introSkip" type="button">تخطي الدخلة ✕</button>
+</div>
+
+<header class="topbar" id="topbar">
+  <a class="brand" href="#top" aria-label="نص مشوي — الرئيسية">
+    <span class="brand-plaque"><img src="assets/logo.webp" alt="لوجو نص مشوي — نصك الحلو مشوي" width="972" height="551"></span>
+    <span class="brand-text"><strong>نص مشوي</strong><small>نصك الحلو مشوي</small></span>
+  </a>
+  <div class="topbar-actions">
+    <button class="order-btn" id="openOrder" type="button" aria-label="فتح قائمة طلبي">
+      طلبي <span class="order-count" id="orderCount">0</span>
+    </button>
+    <a class="call-btn" href="tel:+201112030721">اطلب دلوقتي</a>
+  </div>
+</header>
+
+<main id="top">
+  <!-- ============ HERO ============ -->
+  <section class="hero" id="hero">
+    <div class="hero-bg" aria-hidden="true">
+      <picture>
+        <source media="(max-width:768px)" srcset="assets/intro/poster-portrait.webp">
+        <img src="assets/intro/poster-landscape.webp" alt="" width="1280" height="720" fetchpriority="high" decoding="async"
+          onerror="this.onerror=null;this.closest('picture').querySelectorAll('source').forEach(function(x){x.remove()});this.src='assets/photos/hero-1200.webp'">
+      </picture>
+      <span class="hero-shade"></span><span class="hero-glow"></span>
+    </div>
+    <canvas class="sparks" id="sparks" aria-hidden="true"></canvas>
+    <div class="hero-ghost" aria-hidden="true" data-parallax="0.35">½</div>
+    <div class="smoke smoke-a" aria-hidden="true"></div>
+    <div class="smoke smoke-b" aria-hidden="true"></div>
+    <div class="smoke smoke-c" aria-hidden="true"></div>
+    <div class="cursor-fire" id="cursorFire" aria-hidden="true"></div>
+    <div class="ember-bed" aria-hidden="true"></div>
+
+    <div class="hero-copy">
+      <p class="hero-kicker reveal">أهلاً بيك في نص مشوي</p>
+      <p class="eyebrow reveal"><span class="eyebrow-line"></span> نصك الحلو مشوي</p>
+      <h1 class="hero-title" aria-label="على الفحم، الطعم بيكلم، نص مشوي">
+        <span class="word line"><span>على الفحم…</span></span>
+        <span class="word line accent"><span>الطعم بيكلم</span></span>
+        <span class="word line outline"><span>½ مشوي</span></span>
+      </h1>
+      <div class="ember-line" aria-hidden="true"><span></span></div>
+      <p class="hero-sub reveal">من أول سيخ كفتة لآخر بوكس شلة، كل حاجة بتتعمل على النار وبتتقدم سخنة. شوف المنيو، اختار طلبك، وسيب الباقي علينا.</p>
+      <div class="hero-ctas reveal">
+        <a class="btn btn-ember" href="#menu">شوف المنيو <span aria-hidden="true">↓</span></a>
+        <a class="btn btn-ghost" href="tel:+201042436767" dir="ltr">01042 436 767</a>
+      </div>
+      <ul class="hero-chips reveal">
+        <li>ساندوتشات</li><li>مشويات بالكيلو</li><li>وجبات</li><li>بوكسات</li><li>شاي على الفحم</li>
+      </ul>
+    </div>
+
+    <div class="hero-arch-wrap reveal">
+      <div class="hero-arch">
+        <figure class="arch-photo">
+          <img src="assets/photos/kofta-520.webp" alt="أسياخ كفتة حقيقية تُشوى على الفحم ويتصاعد منها الدخان" width="600" height="898" decoding="async">
+          <figcaption>كفتة على فحم صاحي</figcaption>
+        </figure>
+        <div class="arch-logo">
+          <img class="hero-logo" src="assets/logo.webp" alt="لوجو نص مشوي الرسمي" width="972" height="551">
+        </div>
+      </div>
+      <div class="hero-badge" aria-hidden="true">نصك<br>الحلو<br>مشوي</div>
+    </div>
+
+    <div class="hero-strip" aria-hidden="true">
+      <img src="assets/photos/kofta-520.webp" alt="" loading="lazy"><img src="assets/photos/embers.webp" alt="" loading="lazy"><img src="assets/photos/chicken-skewers.webp" alt="" loading="lazy"><img src="assets/photos/steak-fire.webp" alt="" loading="lazy"><img src="assets/photos/mixed-platter.webp" alt="" loading="lazy">
+    </div>
+    <a class="scroll-hint" href="#menu" aria-label="انزل للمنيو"><span></span></a>
+  </section>
+
+  <!-- ============ MARQUEE ============ -->
+  <div class="marquee" aria-hidden="true">
+    <div class="marquee-track" id="marqueeTrack">
+      <span>كفتة</span><i>✦</i><span>طرب</span><i>✦</i><span>حواوشي</span><i>✦</i><span>استيك فلتو</span><i>✦</i><span>فراخ مشوية</span><i>✦</i><span>شيش</span><i>✦</i><span>كبدة</span><i>✦</i><span>بوكس الشلة</span><i>✦</i><span>شاي على الفحم</span><i>✦</i>
+    </div>
+  </div>
+
+  <!-- ============ MENU ============ -->
+  <section class="menu" id="menu">
+    <div class="menu-ghost" aria-hidden="true">MENU</div>
+    <div class="section-head light reveal">
+      <p class="eyebrow"><span class="eyebrow-line"></span> المنيو</p>
+      <h2>اختار…<br><em>وإحنا نشوي</em></h2>
+      <p>دوّر في الأقسام، وضيف اللي يعجبك لقائمة طلبك، وبعدين كلمنا على أي رقم من الرقمين.
+        الأسعار اللي شايفها هي أسعار المنيو الرسمي بالجنيه.</p>
+    </div>
+
+    <label class="menu-search reveal">
+      <span aria-hidden="true">⌕</span>
+      <input id="menuSearch" type="search" placeholder="دوّر على صنف… كفتة، حواوشي، بوكس" aria-label="ابحث في المنيو" autocomplete="off">
+    </label>
+    <div class="tabs reveal" role="tablist" aria-label="أقسام المنيو" id="tabs">
+      <span class="tab-pill" id="tabPill" aria-hidden="true"></span>
+    </div>
+
+    <div class="menu-grid" id="menuGrid" role="tabpanel" aria-live="polite"></div>
+
+    <p class="menu-note reveal">للطلب كلمنا على
+      <a href="tel:+201112030721" dir="ltr">01112 030 721</a> ·
+      <a href="tel:+201042436767" dir="ltr">01042 436 767</a>
+    </p>
+
+    <details class="official-menu reveal">
+      <summary>شوف المنيو الرسمي بصوره الأصلية</summary>
+      <div class="official-menu-imgs">
+        <figure>
+          <img src="assets/menu-official-1.webp" alt="صفحة المنيو الرسمي الأولى: الساندوتشات والمشويات بالوزن بالأسعار" width="900" height="1273" loading="lazy" decoding="async">
+          <figcaption>الساندوتشات والمشويات بالوزن</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/menu-official-2.webp" alt="صفحة المنيو الرسمي الثانية: الوجبات والبوكسات والمشروبات بالأسعار" width="900" height="1273" loading="lazy" decoding="async">
+          <figcaption>الوجبات والبوكسات والمشروبات</figcaption>
+        </figure>
+      </div>
+    </details>
+  </section>
+
+  <!-- ============ BOXES ============ -->
+  <section class="boxes" id="boxes">
+    <div class="section-head reveal">
+      <p class="eyebrow"><span class="eyebrow-line"></span> البوكسات</p>
+      <h2>سفرة كاملة<br><em>في بوكس واحد</em></h2>
+    </div>
+    <div class="boxes-row" id="boxesRow" aria-label="بوكسات نص مشوي — اسحب للتصفح"></div>
+  </section>
+
+  <!-- ============ VISIT ============ -->
+  <section class="visit" id="visit">
+    <div class="visit-card reveal">
+      <div class="visit-copy">
+        <p class="eyebrow"><span class="eyebrow-line"></span> زورنا</p>
+        <h2>هتلاقينا في <em>قلب الفشن</em></h2>
+        <address>
+          <span>مركز الفشن — شارع البحر الأعظم</span>
+          <span>بجوار شركة الغاز القديمة، أمام مطعم كبدة ومخ وكافيه بودا</span>
+        </address>
+        <div class="visit-actions">
+          <a class="btn btn-ember visit-call" href="tel:+201112030721"><span class="btn-label">اتصل بينا</span><span class="btn-num" dir="ltr">01112 030 721</span></a>
+          <a class="btn btn-dark visit-call" href="tel:+201042436767"><span class="btn-label">اتصل بينا</span><span class="btn-num" dir="ltr">01042 436 767</span></a>
+          <a class="btn btn-ghost dark visit-link" href="https://www.google.com/maps/search/?api=1&query=%D9%86%D8%B5+%D9%85%D8%B4%D9%88%D9%8A+%D8%B4%D8%A7%D8%B1%D8%B9+%D8%A7%D9%84%D8%A8%D8%AD%D8%B1+%D8%A7%D9%84%D8%A3%D8%B9%D8%B8%D9%85+%D8%A7%D9%84%D9%81%D8%B4%D9%86" target="_blank" rel="noopener">الاتجاهات على الخريطة</a>
+          <a class="btn btn-ghost dark visit-link" href="https://www.facebook.com/profile.php?id=61596507242344" target="_blank" rel="noopener">صفحتنا على فيسبوك</a>
+        </div>
+      </div>
+      <figure class="visit-mapwrap">
+        <svg viewBox="0 0 440 280" class="visit-map" role="img" aria-label="رسم توضيحي لموقع نص مشوي في شارع البحر الأعظم بالفشن">
+          <rect width="440" height="280" fill="#241c15"/>
+          <g fill="#2e2318">
+            <rect x="18" y="18" width="112" height="66" rx="10"/><rect x="310" y="18" width="112" height="66" rx="10"/>
+            <rect x="18" y="196" width="112" height="66" rx="10"/><rect x="310" y="196" width="112" height="66" rx="10"/>
+            <rect x="150" y="196" width="140" height="66" rx="10"/>
+          </g>
+          <g stroke="#4a3a2a" stroke-linecap="round">
+            <path d="M0 100 H440" stroke-width="26"/>
+            <path d="M0 180 H440" stroke-width="14"/>
+            <path d="M140 0 V280" stroke-width="14"/>
+            <path d="M300 0 V280" stroke-width="14"/>
+          </g>
+          <path class="route" d="M52 262 V100 H220 V78" fill="none" stroke="#f97316" stroke-width="6" stroke-linecap="round" stroke-dasharray="2 14"/>
+          <g class="pin">
+            <path d="M220 14c-24 0-40 17-40 37 0 27 40 61 40 61s40-34 40-61c0-20-16-37-40-37Z" fill="#e63b12"/>
+            <text x="220" y="63" text-anchor="middle" font-size="32" font-weight="900" fill="#fff" font-family="Lalezar,sans-serif">½</text>
+          </g>
+          <g font-size="13.5" font-weight="700" fill="#e8dcc6">
+            <rect x="298" y="120" width="132" height="27" rx="13.5" fill="#1c1712" opacity=".88"/>
+            <circle cx="416" cy="133.5" r="4.5" fill="#f5b53f"/>
+            <text x="350" y="138.5" text-anchor="middle">شركة الغاز القديمة</text>
+            <rect x="12" y="194" width="158" height="27" rx="13.5" fill="#1c1712" opacity=".88"/>
+            <circle cx="156" cy="207.5" r="4.5" fill="#f5b53f"/>
+            <text x="78" y="212.5" text-anchor="middle">كبدة ومخ وكافيه بودا</text>
+          </g>
+          <rect x="118" y="86" width="204" height="30" rx="15" fill="#1c1712" opacity=".88"/>
+          <text x="220" y="107" text-anchor="middle" font-size="17" font-weight="800" fill="#f7eede">شارع البحر الأعظم</text>
+        </svg>
+        <figcaption>رسم توضيحي للمكان — اضغط «الاتجاهات» للوصول الفعلي</figcaption>
+      </figure>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="footer-logo">
+    <img src="assets/logo.webp" alt="لوجو نص مشوي" width="972" height="551" loading="lazy">
+  </div>
+  <p class="footer-tag">نصك الحلو مشوي — مشويات على الفحم في الفشن</p>
+  <nav class="footer-links" aria-label="روابط سريعة">
+    <a href="#menu">المنيو</a><a href="#boxes">البوكسات</a><a href="#visit">العنوان</a>
+    <a href="https://www.facebook.com/profile.php?id=61596507242344" target="_blank" rel="noopener">فيسبوك</a>
+    <a href="tel:+201112030721" dir="ltr">01112 030 721</a>
+    <a href="tel:+201042436767" dir="ltr">01042 436 767</a>
+  </nav>
+  <p class="dev-credit">تم التطوير بواسطة <a href="https://wa.me/201122766913" target="_blank" rel="noopener">eng abdulrahman tawfik</a></p>
+  <p class="footer-small">© <span id="year"></span> نص مشوي — مركز الفشن، شارع البحر الأعظم بجوار شركة الغاز القديمة.</p>
+</footer>
+
+<!-- fixed cart / checkout bar (owner request: always visible) -->
+<div class="cart-bar" id="cartBar">
+  <div class="cart-info">
+    <span class="cart-icon" aria-hidden="true">🛒<b class="cart-count" id="cartCount">0</b></span>
+    <span class="cart-text"><small id="cartLabel">سلتك فاضية</small><strong id="cartTotal">0 جنيه</strong></span>
+  </div>
+  <button class="btn btn-ember cart-checkout" id="openCheckout" type="button" disabled>إتمام الطلب</button>
+</div>
+
+<!-- order drawer / checkout -->
+<div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
+<aside class="drawer" id="orderDrawer" aria-hidden="true" aria-label="قائمة طلبي وإتمام الطلب">
+  <div class="drawer-head">
+    <h2>قائمة طلبي</h2>
+    <button class="drawer-close" id="closeOrder" type="button" aria-label="إغلاق">✕</button>
+  </div>
+  <div class="drawer-body">
+    <div id="drawerBody"></div>
+    <form class="checkout-form" id="checkoutForm" novalidate>
+      <h3>بيانات التوصيل</h3>
+      <label>الاسم
+        <input id="coName" type="text" autocomplete="name" placeholder="اسمك الكريم">
+      </label>
+      <label>رقم الموبايل
+        <input id="coPhone" type="tel" autocomplete="tel" inputmode="tel" dir="ltr" placeholder="01xxxxxxxxx">
+      </label>
+      <label>العنوان بالتفصيل
+        <textarea id="coAddress" rows="2" autocomplete="street-address" placeholder="الشارع، أقرب علامة مميزة، رقم العمارة/الدور"></textarea>
+      </label>
+      <label>ملاحظات (اختياري)
+        <input id="coNotes" type="text" placeholder="أي طلب خاص؟">
+      </label>
+      <div class="co-location">
+        <button class="btn btn-ghost dark wide" id="coLocate" type="button">📍 استخدم موقعي الحالي (اختياري)</button>
+        <p class="co-location-status" id="coLocationStatus" role="status"></p>
+      </div>
+      <p class="co-error" id="coError" role="alert"></p>
+    </form>
+  </div>
+  <div class="drawer-foot">
+    <div class="order-total"><span>الإجمالي</span><strong id="orderTotal">0 جنيه</strong></div>
+    <p class="delivery-note">حساب الأوردر غير شامل مصاريف التوصيل</p>
+    <button class="btn btn-whatsapp wide" id="submitOrder" type="button">إتمام الطلب على واتساب</button>
+    <button class="btn btn-ghost dark wide" id="copyOrder" type="button">انسخ الطلب</button>
+    <p class="drawer-note">أو كلمنا على أي رقم:
+      <a href="tel:+201112030721" dir="ltr">01112 030 721</a> ·
+      <a href="tel:+201042436767" dir="ltr">01042 436 767</a></p>
+  </div>
+</aside>
+
+
+<span class="sr-only" id="toast" role="status" aria-live="polite"></span>
+
+<script src="app.js?v=3d2" defer></script>
+</body>
+</html>
